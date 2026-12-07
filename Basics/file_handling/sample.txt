@@ -1,0 +1,3 @@
+Line 1: Hello, File Handling!
+Line 2: Writing with Python.
+Line 3: Appended line.

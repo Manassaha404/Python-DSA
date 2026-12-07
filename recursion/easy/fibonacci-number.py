@@ -4,7 +4,6 @@
 def nthFibo(n:int) -> int:
     if n <= 1:
         return n 
-
     return nthFibo(n - 1) + nthFibo(n - 2) 
 
 # Time Complexity: O(2^n) - each call branches into 2 more calls (exponential growth)
