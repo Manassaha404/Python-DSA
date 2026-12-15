@@ -25,3 +25,30 @@ graph = {
 print(bfs(graph, "A"))
 
 
+
+# For adjancy matrix 
+def bfs(matrix: list[list[int]], start: int) -> list[int]:
+    n = len(matrix)
+    visited = [False] * n
+    queue = deque([start])
+    order = []
+    visited[start] = True
+    while queue:
+        node = queue.popleft() 
+        order.append(node)
+        for neighbor in range(n):
+            if matrix[node][neighbor] == 1 and not visited[neighbor]:
+                queue.append(neighbor)
+                visited[neighbor] = True
+    return order
+
+matrix = [
+    [0, 1, 1, 0, 0],
+    [1, 0, 0, 1, 0],
+    [1, 0, 0, 1, 1],
+    [0, 1, 1, 0, 0],
+    [0, 0, 1, 0, 0],
+] 
+print(bfs(matrix, 0))
+
+
