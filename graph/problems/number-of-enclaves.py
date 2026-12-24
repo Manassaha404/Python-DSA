@@ -3,7 +3,7 @@
 # Time Complexity: O(m * n), where m is the number of rows and n is the number of columns (each cell is visited at most once).
 # Space Complexity: O(m * n) for the BFS queue in the worst case (modifies the grid in-place).
 
-
+from collections import deque
 def numEnclaves(grid: list[list[int]]) -> int:
     m, n = len(grid), len(grid[0])
     directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
