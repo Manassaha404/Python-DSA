@@ -8,10 +8,13 @@
 # Space Complexity: O(V + E)
 #   - Adjacency list (graph): O(V + E).
 #   - visited, pathVisited, and recursion call stack: O(V) each.
+
+# By DFS
 def canFinish(numCourses: int, prerequisites: list[list[int]]):
-    graph = [[]] * numCourses
-    for pair in prerequisites:
-        graph[pair[1]] = graph[pair[1]] + [pair[0]]
+    n = numCourses
+    graph = [[] for _ in range(n)]
+    for course, prereq in prerequisites:
+        graph[prereq].append(course)
     visited = [False] * numCourses
     pathVisited = [False] * numCourses
     def dfs(start):
@@ -29,6 +32,30 @@ def canFinish(numCourses: int, prerequisites: list[list[int]]):
         if not visited[i] and dfs(i):
             return False
     return True
+print(canFinish(2, [[1,0]]))
 
+# By BFS
+from collections import deque
+def canFinish(numCourses: int, prerequisites: list[list[int]]) -> bool:
+    n = numCourses
+    graph = [[] for _ in range(n)]
+    inDeg = [0] * n
+    for course, prereq in prerequisites:
+        graph[prereq].append(course)
+        inDeg[course] += 1
+    queue = deque()
+    for i in range(n):
+        if inDeg[i] == 0:
+            queue.append(i)
+    processed = 0
+    while queue:
+        node = queue.popleft()
+        processed += 1
+        adj_nodes = graph[node]
+        for node in adj_nodes:
+            inDeg[node] -= 1
+            if inDeg[node] == 0:
+                queue.append(node)
+    return processed == numCourses
 
 print(canFinish(2, [[1,0]]))

@@ -11,6 +11,8 @@
 # Space Complexity: O(V + E)
 #   - Adjacency list (graph): O(V + E).
 #   - visited, pathVisited, stack, and recursion call stack: O(V) each.
+
+# By DFS
 def findOrder(numCourses: int, prerequisites: list[list[int]]) -> list[int]:
     graph = [[]] * numCourses
     for pair in prerequisites:
@@ -40,3 +42,30 @@ def findOrder(numCourses: int, prerequisites: list[list[int]]) -> list[int]:
     stack.reverse()
     return stack
 
+# By BFS (Khan's Algo)
+def findOrder(numCourses: int, prerequisites: list[list[int]]) -> list[int]:
+    n = numCourses
+    graph = [[] for _ in range(n)]
+    inDeg = [0] * n
+    stack = []
+    for course, prereq in prerequisites:
+        graph[prereq].append(course)
+        inDeg[course] += 1
+    queue = deque()
+    for i in range(n):
+        if inDeg[i] == 0:
+            queue.append(i)
+    processed = 0
+    while queue:
+        node = queue.popleft()
+        processed += 1
+        stack.append(node)
+        adj_nodes = graph[node]
+        for node in adj_nodes:
+            inDeg[node] -= 1
+            if inDeg[node] == 0:
+                queue.append(node)
+    if processed == numCourses:
+        return stack
+    else:
+        return []
