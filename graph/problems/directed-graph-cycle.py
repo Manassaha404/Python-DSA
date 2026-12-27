@@ -15,7 +15,7 @@ def isCyclic(adj: list[list[int]]) -> bool:
             for neighbor in adjacent:
                 if pathVisited[neighbor]:
                     return True
-                if not visited[i] and dfs(neighbor):
+                if not visited[neighbor] and dfs(neighbor):
                     return True
         pathVisited[current_node] = False
         return False
